@@ -1,0 +1,61 @@
+
+server:
+  port: 8083
+
+spring:
+  application:
+    name: authentication-authorization
+  datasource:
+    url: jdbc:mysql://localhost:3306/book_store
+    username: root
+    password: Shripad2525
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  # --- REDIS CONFIGURATION ---
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      # Crucial for resilience:
+      timeout: 500ms         # How long to wait for a response
+      connect-timeout: 500ms # How long to wait to establish a connection
+      lettuce:
+        shutdown-timeout: 100ms
+        pool:
+          max-active: 8      # Max concurrent connections
+          max-idle: 8        # Max idle connections
+          min-idle: 0
+          max-wait: 500ms    # Max time to wait for a connection from the pool
+
+
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - email
+              - profile
+
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    issuer: ${JWT_ISSUER:auth-app}
+    access-ttl-seconds: 900
+    refresh-ttl-seconds: 86400
+    access-token-cookie-name: access_token
+    refresh-token-cookie-name: refresh_token
+    cookie-secure: false
+    cookie-http-only: true
+    cookie-same-site: Lax
+    cookie-domain: localhost
+
